@@ -24,15 +24,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.formulary.data.DrugDao
 import com.example.formulary.data.DrugEntity
-import com.example.formulary.data.FormularyDatabase
+import com.example.formulary.data.FormularyHelper
 import org.json.JSONArray
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val dao = FormularyDatabase.get(this).drugDao()
+        val helper = FormularyHelper.get(this)
 
         setContent {
             var isDark by remember { mutableStateOf(true) }
@@ -56,7 +55,7 @@ class MainActivity : ComponentActivity() {
 
             MaterialTheme(colorScheme = scheme) {
                 FormularyScreen(
-                    dao = dao,
+                    helper = helper,
                     isDark = isDark,
                     onToggleTheme = { isDark = !isDark }
                 )
@@ -75,7 +74,7 @@ private fun parseBrands(jsonStr: String): List<String> = try {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormularyScreen(
-    dao: DrugDao,
+    helper: FormularyHelper,
     isDark: Boolean,
     onToggleTheme: () -> Unit
 ) {
@@ -93,9 +92,9 @@ fun FormularyScreen(
 
     val results by remember(ftsQuery, clean) {
         when {
-            clean.isEmpty() -> dao.browseInitial()
-            ftsQuery.isNotBlank() -> dao.searchFts(ftsQuery)
-            else -> dao.searchLike(clean)
+            clean.isEmpty() -> helper.browseInitial()
+            ftsQuery.isNotBlank() -> helper.searchFts(ftsQuery)
+            else -> helper.searchLike(clean)
         }
     }.collectAsState(initial = emptyList())
 
