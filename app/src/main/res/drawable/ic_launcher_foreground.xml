@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Rounded badge -->
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M54,18 A36,36 0 1,1 53.99,18 Z" />
+    <!-- Medical cross -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,28 H61 V47 H80 V61 H61 V80 H47 V61 H28 V47 H47 Z" />
+</vector>
